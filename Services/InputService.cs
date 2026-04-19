@@ -138,7 +138,7 @@ namespace rmbw_design_tool
                 }
                 catch (FormatException)
                 {
-                    Console.WriteLine("Please enter valid bottom slope!");
+                    Console.WriteLine("Please enter valid stability coefficient!");
                 }
             }
         }
@@ -151,11 +151,16 @@ namespace rmbw_design_tool
                 {
                     Console.WriteLine("Please enter the notional permeability of the structure; the value of this parameter should be: 0.1 ≤ P ≤ 0.6: ");
                     var permeability = Convert.ToDouble(Console.ReadLine());
+                    if (permeability < 0.1 || permeability > 0.6)
+                    {
+                        Console.WriteLine("Permeability must be between 0.1 and 0.6!");
+                        continue;
+                    }
                     return permeability;
                 }
                 catch (FormatException)
                 {
-                    Console.WriteLine("Please enter valid bottom slope!");
+                    Console.WriteLine("Please enter valid permeability value!");
                 }
             }
         }
@@ -172,7 +177,7 @@ namespace rmbw_design_tool
                 }
                 catch (FormatException)
                 {
-                    Console.WriteLine("Please enter valid bottom slope!");
+                    Console.WriteLine("Please enter valid damage parameter!");
                 }
             }
         }
@@ -189,7 +194,7 @@ namespace rmbw_design_tool
                 }
                 catch (FormatException)
                 {
-                    Console.WriteLine("Please enter valid bottom slope!");
+                    Console.WriteLine("Please enter valid storm duration!");
                 }
             }
         }

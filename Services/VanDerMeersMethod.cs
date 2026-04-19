@@ -27,7 +27,7 @@ namespace rmbw_design_tool
             if (ksiM < ksiCR)
             {
                 Console.WriteLine("PLUNGING CASE!");
-                stoneWeight = PurgingCase(hstoe, permeability, damageLevel, duration, tm, ksiM, gamaStone, gamaWater);
+                stoneWeight = PlungingCase(hstoe, permeability, damageLevel, duration, tm, ksiM, gamaStone, gamaWater);
             }
             else
             {
@@ -53,7 +53,7 @@ namespace rmbw_design_tool
             return stoneWeight;
         }
 
-        public double PurgingCase(double hstoe, double permeability, double damageLevel, double duration, double tm, double ksiM, double gamaStone, double gamaWater)
+        public double PlungingCase(double hstoe, double permeability, double damageLevel, double duration, double tm, double ksiM, double gamaStone, double gamaWater)
         {
             double n = (duration * 60 * 60) / tm;
             double d50 = hstoe / (((gamaStone / gamaWater) - 1) * 6.2 * Math.Pow(permeability, 0.18) * Math.Pow(damageLevel / Math.Sqrt(n), 0.2) * Math.Pow(ksiM, -0.5));
